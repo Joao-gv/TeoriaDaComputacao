@@ -1,3 +1,23 @@
+import json
+
+@classmethod
+def carregar_json(cls, caminho):
+    with open(caminho, "r", encoding="utf-8") as arquivo:
+        dados = json.load(arquivo)
+
+    delta = {
+        (estado, simbolo): destino
+        for estado, transicoes in dados["delta"].items()
+        for simbolo, destino in transicoes.items()
+    }
+
+    return cls(
+        alfabeto=set(dados["alfabeto"]),
+        estados=set(dados["estados"]),
+        inicial=dados["inicial"],
+        finais=set(dados["finais"]),
+        delta=delta
+    )
 class AFD:
 
     def __init__(self, alfabeto, estados, inicial, finais, delta):
