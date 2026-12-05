@@ -50,13 +50,26 @@ Entre na pasta do projeto e, com o ambiente virtual ativado, execute:
 
     python main.py
 
-O menu permite escolher o modelo computacional. Atualmente, a opção AFD lista
-os exemplos JSON disponíveis em `exemplos/afd` e permite testar palavras. AFN,
-AP e MT aparecem no menu como opções em desenvolvimento.
+No menu, escolha AFD, selecione um exemplo e digite uma palavra para verificar.
+Pressione Enter sem digitar nada para testar a palavra vazia; digite `:q` para
+voltar à seleção de modelos. AFN, AP e MT aparecem como opções em desenvolvimento.
+Digite `0` para voltar ou sair, conforme a tela atual.
 
-Para testar uma palavra, escolha `1` (AFD), selecione um exemplo e digite a
-palavra. Pressione Enter sem digitar nada para testar a palavra vazia; digite
-`:q` para voltar ao menu e `0` para voltar ou sair, conforme a tela atual.
+## AFD: linguagens e exemplos
+
+Os exemplos de AFD ficam em `exemplos/afd/`:
+
+- **`divisiveis_por_3.json`** reconhece números decimais não vazios divisíveis
+  por 3. O alfabeto é `{0, 1, 2, 3, 4, 5, 6, 7, 8, 9}`. A palavra vazia é
+  rejeitada.
+- **`paridade_a_b.json`** reconhece palavras sobre `{a, b}` que possuem uma
+  quantidade par de `a` e uma quantidade par de `b`.
+- **`multiplos_de_5_a.json`** reconhece palavras sobre `{a, b}` cuja quantidade
+  de `a` é múltipla de 5. O símbolo `b` não altera essa contagem; este AFD tem
+  cinco estados.
+
+Nos dois últimos exemplos, a palavra vazia é aceita, pois contém zero ocorrências
+de cada símbolo, e zero é par e múltiplo de 5.
 
 ## Estrutura
 
