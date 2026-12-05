@@ -3,6 +3,7 @@
 from pathlib import Path
 
 from modelos.afd import AFD
+from modelos.afn import AFN
 
 
 RAIZ_PROJETO = Path(__file__).resolve().parent
@@ -20,14 +21,15 @@ def escolher_opcao(opcoes, mensagem):
         print("Opção inválida. Tente novamente.")
 
 
-def executar_afd():
-    pasta_afd = PASTA_EXEMPLOS / "afd"
-    exemplos = sorted(pasta_afd.glob("*.json"))
+def executar_automato(nome_modelo, classe_modelo, pasta_nome):
+    """Carrega um autômato JSON da pasta indicada e testa palavras digitadas."""
+    pasta = PASTA_EXEMPLOS / pasta_nome
+    exemplos = sorted(pasta.glob("*.json"))
     if not exemplos:
-        print(f"Nenhum exemplo de AFD encontrado em: {pasta_afd}")
+        print(f"Nenhum exemplo de {nome_modelo} encontrado em: {pasta}")
         return
 
-    print("\nExemplos de AFD:")
+    print(f"\nExemplos de {nome_modelo}:")
     for numero, caminho in enumerate(exemplos, start=1):
         print(f"{numero}. {caminho.stem}")
     print("0. Voltar")
@@ -37,25 +39,33 @@ def executar_afd():
         return
 
     try:
-        afd = AFD.carregar_json(caminho)
+        automato = classe_modelo.carregar_json(caminho)
     except (OSError, ValueError, KeyError) as erro:
-        print(f"Não foi possível carregar o AFD: {erro}")
+        print(f"Não foi possível carregar o {nome_modelo}: {erro}")
         return
 
-    print(f"\nAFD carregado: {caminho.stem}")
-    print("Digite uma palavra para verificar (Enter testa a palavra vazia; :q volta).")
+    print(f"\n{nome_modelo} carregado: {caminho.stem}")
+    print("Digite uma palavra para verificar (Enter testa a palavra vazia | [voltar] volta para o menu anterior).")
     while True:
         palavra = input("Palavra: ")
-        if palavra == ":q":
+        if palavra == "voltar":
             break
-        resultado = "aceita" if afd.aceita(palavra) else "rejeita"
-        print(f"O AFD {resultado} a palavra {palavra!r}.")
+        resultado = "aceita" if automato.aceita(palavra) else "rejeita"
+        print(f"O {nome_modelo} {resultado} a palavra {palavra!r}.")
+
+
+def executar_afd():
+    executar_automato("AFD", AFD, "afd")
+
+
+def executar_afn():
+    executar_automato("AFN", AFN, "afn")
 
 
 def executar_menu():
     simuladores = [
         ("AFD", executar_afd, True),
-        ("AFN", None, False),
+        ("AFN", executar_afn, True),
         ("Autômato de Pilha (AP)", None, False),
         ("Máquina de Turing (MT)", None, False),
     ]
