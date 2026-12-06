@@ -52,7 +52,7 @@ Entre na pasta do projeto e, com o ambiente virtual ativado, execute:
 
 No menu, escolha AFD ou AFN, selecione um exemplo e digite uma palavra para
 verificar. Pressione Enter sem digitar nada para testar a palavra vazia; digite
-`:q` para voltar à seleção de modelos. AP e MT aparecem como opções em
+`voltar` para voltar à seleção de modelos. AP e MT aparecem como opções em
 desenvolvimento. Digite `0` para voltar ou sair, conforme a tela atual.
 
 ## AFD: linguagens e exemplos
@@ -82,6 +82,10 @@ Os exemplos de AFN ficam em `exemplos/afn/`:
   em ponto flutuante no formato `[+-]?[0-9]+.[0-9]+`.
 - **`sufixo_abc_ou_bca.json`** reconhece a linguagem `{a, b, c}* {abc, bca}`
   sobre `{a, b, c}`, utilizando 6 estados.
+
+## Relatórios
+
+Os relatórios do trabalho estão disponíveis no [Google Drive](https://drive.google.com/drive/folders/1YO0PIJMxrJrjvtkTMh8znOaZiqyPxqOC?usp=sharing).
 
 ## Estrutura
 
