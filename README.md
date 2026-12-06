@@ -50,9 +50,9 @@ Entre na pasta do projeto e, com o ambiente virtual ativado, execute:
 
     python main.py
 
-No menu, escolha AFD ou AFN, selecione um exemplo e digite uma palavra para
+No menu, escolha AFD, AFN ou AP, selecione um exemplo e digite uma palavra para
 verificar. Pressione Enter sem digitar nada para testar a palavra vazia; digite
-`voltar` para voltar à seleção de modelos. AP e MT aparecem como opções em
+`voltar` para voltar à seleção de modelos. MT aparece como opção em
 desenvolvimento. Digite `0` para voltar ou sair, conforme a tela atual.
 
 ## AFD: linguagens e exemplos
@@ -83,6 +83,20 @@ Os exemplos de AFN ficam em `exemplos/afn/`:
 - **`sufixo_abc_ou_bca.json`** reconhece a linguagem `{a, b, c}* {abc, bca}`
   sobre `{a, b, c}`, utilizando 6 estados.
 
+## AP: linguagens e exemplos
+
+O modelo implementa um DPDA, com um estado inicial, um símbolo inicial de
+pilha e transições determinísticas. Os exemplos usam `$` como símbolo inicial
+e marcador de fundo da pilha. Nos arquivos JSON de `exemplos/ap/`, cada
+transição informa estado, entrada (`null` representa epsilon), topo da pilha,
+estado de destino e a lista de símbolos que substitui o topo. Essa lista está
+ordenada da base para o topo da pilha.
+
+- **`palindromo_com_separador.json`** reconhece `{w c w^r | w ∈ {a,b}*}`.
+- **`a_n_b_n.json`** reconhece `{a^n b^n | n ≥ 0}`.
+- **`parenteses_balanceados.json`** reconhece sequências de parênteses
+  balanceados sobre o alfabeto formado por `(` e `)`.
+
 ## Relatórios
 
 Os relatórios do trabalho estão disponíveis no [Google Drive](https://drive.google.com/drive/folders/1YO0PIJMxrJrjvtkTMh8znOaZiqyPxqOC?usp=sharing).
@@ -96,7 +110,6 @@ Os relatórios do trabalho estão disponíveis no [Google Drive](https://drive.g
 ## Como adicionar os próximos modelos
 
 Implemente cada simulador em um módulo próprio dentro de `modelos/` (por
-exemplo, `afn.py`, `ap.py` e `mt.py`). Depois, crie no `main.py` uma função de
-entrada para esse simulador e associe-a à opção correspondente em
-`simuladores`. Assim, a seleção do menu fica centralizada e cada algoritmo
-continua isolado no seu módulo.
+exemplo, `mt.py`). Depois, crie no `main.py` uma função de entrada para esse
+simulador e associe-a à opção correspondente em `simuladores`. Assim, a seleção
+do menu fica centralizada e cada algoritmo continua isolado no seu módulo.
