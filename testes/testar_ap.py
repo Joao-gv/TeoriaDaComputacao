@@ -1,5 +1,6 @@
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from modelos.ap import AP
 
@@ -90,11 +91,19 @@ class TestAP(unittest.TestCase):
             alfabeto_pilha={"$"},
             inicial="q0",
             simbolo_inicial="$",
-            finais={"q0"},
+            finais={"q1"},
             delta={("q0", None, "$"): ("q1", ["$"])},
         )
 
         self.assertTrue(ap.aceita(""))
+
+    def test_limite_de_passos_retorna_booleano(self):
+        ap = AP.carregar_json(ROOT / "exemplos" / "ap" / "a_n_b_n.json")
+
+        with patch.object(AP, "LIMITE_PASSOS", 1):
+            resultado = ap.aceita("ab")
+
+        self.assertIs(resultado, False)
 
 
 if __name__ == "__main__":

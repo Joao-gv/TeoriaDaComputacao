@@ -51,12 +51,7 @@ def executar_automato(nome_modelo, classe_modelo, pasta_nome):
         palavra = input("Palavra: ")
         if palavra == "voltar":
             break
-        try:
-            aceita = automato.aceita(palavra)
-        except RuntimeError as erro:
-            print(f"Não foi possível concluir a simulação: {erro}")
-            continue
-        resultado = "aceita" if aceita else "rejeita"
+        resultado = "aceita" if automato.aceita(palavra) else "rejeita"
         print(f"O {nome_modelo} {resultado} a palavra {palavra!r}.")
 
 

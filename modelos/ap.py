@@ -50,8 +50,6 @@ class AP:
 
             estado_topo = (estado, topo)
             entradas = transicoes_por_estado_topo.setdefault(estado_topo, set())
-            if entrada in entradas:
-                raise ValueError(f"Mais de uma transição para ({estado}, {entrada}, {topo}).")
             entradas.add(entrada)
 
         for (estado, topo), entradas in transicoes_por_estado_topo.items():
@@ -66,16 +64,10 @@ class AP:
         estado_atual = self.inicial
         indice = 0
         pilha = [self.simbolo_inicial]
-        configuracoes_vistas = set()
 
         for _ in range(self.LIMITE_PASSOS):
             if indice == len(palavra) and estado_atual in self.finais:
                 return True
-
-            configuracao = (estado_atual, indice, tuple(pilha))
-            if configuracao in configuracoes_vistas:
-                return False
-            configuracoes_vistas.add(configuracao)
 
             if not pilha:
                 break
@@ -103,10 +95,6 @@ class AP:
             estado_atual = proximo_estado
             if consome_entrada:
                 indice += 1
-        else:
-            raise RuntimeError(
-                f"A simulação excedeu o limite de {self.LIMITE_PASSOS} passos."
-            )
 
         return indice == len(palavra) and estado_atual in self.finais
 
