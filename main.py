@@ -4,6 +4,7 @@ from pathlib import Path
 
 from modelos.afd import AFD
 from modelos.afn import AFN
+from modelos.ap import AP
 
 
 RAIZ_PROJETO = Path(__file__).resolve().parent
@@ -50,7 +51,12 @@ def executar_automato(nome_modelo, classe_modelo, pasta_nome):
         palavra = input("Palavra: ")
         if palavra == "voltar":
             break
-        resultado = "aceita" if automato.aceita(palavra) else "rejeita"
+        try:
+            aceita = automato.aceita(palavra)
+        except RuntimeError as erro:
+            print(f"Não foi possível concluir a simulação: {erro}")
+            continue
+        resultado = "aceita" if aceita else "rejeita"
         print(f"O {nome_modelo} {resultado} a palavra {palavra!r}.")
 
 
@@ -62,11 +68,15 @@ def executar_afn():
     executar_automato("AFN", AFN, "afn")
 
 
+def executar_ap():
+    executar_automato("AP", AP, "ap")
+
+
 def executar_menu():
     simuladores = [
         ("AFD", executar_afd, True),
         ("AFN", executar_afn, True),
-        ("Autômato de Pilha (AP)", None, False),
+        ("Autômato de Pilha Determinístico (AP)", executar_ap, True),
         ("Máquina de Turing (MT)", None, False),
     ]
 
