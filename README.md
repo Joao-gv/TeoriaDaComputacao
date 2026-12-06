@@ -4,15 +4,25 @@ Projeto desenvolvido em Python para a disciplina de Teoria da Computação.
 
 ## Requisitos
 
-- Python 3 instalado.
-- Git instalado.
+- Python 3.6 ou superior.
+- Não há dependências externas para instalar; o projeto usa apenas a biblioteca
+  padrão do Python.
 
-## Instalação
+## Como obter o projeto
 
-Clone o repositório:
+### Pelo Moodle
 
-    git clone URL_DO_REPOSITORIO
-    cd NOME_DO_REPOSITORIO
+Descompacte o arquivo enviado pelo Moodle e entre na pasta do projeto.
+
+### Pelo repositório (opcional)
+
+    git clone https://github.com/Joao-gv/TeoriaDaComputacao.git
+    cd TeoriaDaComputacao
+
+## Ambiente virtual (opcional)
+
+O ambiente virtual é opcional. Se quiser usá-lo, crie e ative-o conforme seu
+sistema operacional:
 
 ### Linux / macOS
 
@@ -46,14 +56,24 @@ Ative o ambiente virtual:
 
 ## Execução
 
-Entre na pasta do projeto e, com o ambiente virtual ativado, execute:
+Na raiz do projeto, execute:
 
-    python main.py
+    python3 main.py
+
+No Windows, use `py -3 main.py`.
 
 No menu, escolha AFD, AFN ou AP, selecione um exemplo e digite uma palavra para
 verificar. Pressione Enter sem digitar nada para testar a palavra vazia; digite
 `voltar` para voltar à seleção de modelos. MT aparece como opção em
 desenvolvimento. Digite `0` para voltar ou sair, conforme a tela atual.
+
+## Testes
+
+Na raiz do projeto, execute a suíte automatizada:
+
+    python3 -m unittest discover -s testes -v
+
+No Windows, use `py -3 -m unittest discover -s testes -v`.
 
 ## AFD: linguagens e exemplos
 
@@ -92,6 +112,15 @@ transição informa estado, entrada (`null` representa epsilon), topo da pilha,
 estado de destino e a lista de símbolos que substitui o topo. Essa lista está
 ordenada da base para o topo da pilha.
 
+O AP aceita por estado final: a palavra é aceita assim que toda a entrada foi
+consumida e o autômato está em um estado final; a pilha não precisa estar
+vazia. Se não houver transição aplicável, nem epsilon, a execução para e a
+palavra é rejeitada.
+
+Para evitar que uma execução entre em um ciclo infinito de transições epsilon,
+`aceita()` tem um limite de 100.000 passos e retorna `False` se esse limite for
+atingido. Isso pode rejeitar uma palavra válida que precise de mais passos.
+
 - **`palindromo_com_separador.json`** reconhece `{w c w^r | w ∈ {a,b}*}`.
 - **`a_n_b_n.json`** reconhece `{a^n b^n | n ≥ 0}`.
 - **`parenteses_balanceados.json`** reconhece sequências de parênteses
@@ -106,6 +135,7 @@ Os relatórios do trabalho estão disponíveis no [Google Drive](https://drive.g
 - `main.py`: ponto de entrada do programa.
 - `modelos/`: implementação dos modelos computacionais.
 - `exemplos/`: definições dos autômatos em arquivos JSON.
+- `testes/`: testes automatizados dos simuladores.
 
 ## Como adicionar os próximos modelos
 
