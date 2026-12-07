@@ -1,0 +1,134 @@
+{
+    "alfabeto": [
+        "a",
+        "b",
+        "c"
+    ],
+    "estados": [
+        "empilha",
+        "confere",
+        "aceita"
+    ],
+    "alfabeto_pilha": [
+        "$",
+        "a",
+        "b"
+    ],
+    "inicial": "empilha",
+    "simbolo_inicial": "$",
+    "finais": [
+        "aceita"
+    ],
+    "delta": [
+        {
+            "estado": "empilha",
+            "entrada": "a",
+            "topo": "$",
+            "destino": "empilha",
+            "substituir": [
+                "$",
+                "a"
+            ]
+        },
+        {
+            "estado": "empilha",
+            "entrada": "b",
+            "topo": "$",
+            "destino": "empilha",
+            "substituir": [
+                "$",
+                "b"
+            ]
+        },
+        {
+            "estado": "empilha",
+            "entrada": "c",
+            "topo": "$",
+            "destino": "confere",
+            "substituir": [
+                "$"
+            ]
+        },
+        {
+            "estado": "empilha",
+            "entrada": "a",
+            "topo": "a",
+            "destino": "empilha",
+            "substituir": [
+                "a",
+                "a"
+            ]
+        },
+        {
+            "estado": "empilha",
+            "entrada": "b",
+            "topo": "a",
+            "destino": "empilha",
+            "substituir": [
+                "a",
+                "b"
+            ]
+        },
+        {
+            "estado": "empilha",
+            "entrada": "c",
+            "topo": "a",
+            "destino": "confere",
+            "substituir": [
+                "a"
+            ]
+        },
+        {
+            "estado": "empilha",
+            "entrada": "a",
+            "topo": "b",
+            "destino": "empilha",
+            "substituir": [
+                "b",
+                "a"
+            ]
+        },
+        {
+            "estado": "empilha",
+            "entrada": "b",
+            "topo": "b",
+            "destino": "empilha",
+            "substituir": [
+                "b",
+                "b"
+            ]
+        },
+        {
+            "estado": "empilha",
+            "entrada": "c",
+            "topo": "b",
+            "destino": "confere",
+            "substituir": [
+                "b"
+            ]
+        },
+        {
+            "estado": "confere",
+            "entrada": "a",
+            "topo": "a",
+            "destino": "confere",
+            "substituir": []
+        },
+        {
+            "estado": "confere",
+            "entrada": "b",
+            "topo": "b",
+            "destino": "confere",
+            "substituir": []
+        },
+        {
+            "estado": "confere",
+            "entrada": null,
+            "topo": "$",
+            "destino": "aceita",
+            "substituir": [
+                "$"
+            ]
+        }
+    ]
+}

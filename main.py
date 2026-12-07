@@ -4,6 +4,7 @@ from pathlib import Path
 
 from modelos.afd import AFD
 from modelos.afn import AFN
+from modelos.ap import AP
 
 
 RAIZ_PROJETO = Path(__file__).resolve().parent
@@ -62,11 +63,15 @@ def executar_afn():
     executar_automato("AFN", AFN, "afn")
 
 
+def executar_ap():
+    executar_automato("AP", AP, "ap")
+
+
 def executar_menu():
     simuladores = [
         ("AFD", executar_afd, True),
         ("AFN", executar_afn, True),
-        ("Autômato de Pilha (AP)", None, False),
+        ("Autômato de Pilha Determinístico (AP)", executar_ap, True),
         ("Máquina de Turing (MT)", None, False),
     ]
 
