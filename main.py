@@ -2,6 +2,7 @@
 
 from pathlib import Path
 
+from criador_linguagens import PERFIS_MODELOS, criar_linguagem
 from modelos.afd import AFD
 from modelos.afn import AFN
 from modelos.ap import AP
@@ -10,6 +11,7 @@ from modelos.mt import MT
 
 RAIZ_PROJETO = Path(__file__).resolve().parent
 PASTA_EXEMPLOS = RAIZ_PROJETO / "exemplos"
+_OPCAO_CRIAR = object()
 
 
 def escolher_opcao(opcoes, mensagem):
@@ -24,21 +26,34 @@ def escolher_opcao(opcoes, mensagem):
 
 
 def executar_automato(nome_modelo, classe_modelo, pasta_nome, mostrar_fita=False):
-    """Carrega um autômato JSON da pasta indicada e testa palavras digitadas."""
+    """Carrega um autômato JSON da pasta indicada (ou cria um novo) e testa palavras."""
     pasta = PASTA_EXEMPLOS / pasta_nome
-    exemplos = sorted(pasta.glob("*.json"))
-    if not exemplos:
-        print(f"Nenhum exemplo de {nome_modelo} encontrado em: {pasta}")
-        return
+    pode_criar = pasta_nome in PERFIS_MODELOS
 
-    print(f"\nExemplos de {nome_modelo}:")
-    for numero, caminho in enumerate(exemplos, start=1):
-        print(f"{numero}. {caminho.stem}")
-    print("0. Voltar")
+    while True:
+        exemplos = sorted(pasta.glob("*.json")) if pasta.exists() else []
+        if not exemplos and not pode_criar:
+            print(f"Nenhum exemplo de {nome_modelo} encontrado em: {pasta}")
+            return
 
-    caminho = escolher_opcao(exemplos, "Escolha um exemplo: ")
-    if caminho is None:
-        return
+        print(f"\nExemplos de {nome_modelo}:")
+        opcoes = list(exemplos)
+        for numero, caminho in enumerate(exemplos, start=1):
+            print(f"{numero}. {caminho.stem}")
+        if pode_criar:
+            opcoes.append(_OPCAO_CRIAR)
+            print(f"{len(opcoes)}. + Criar nova linguagem")
+        print("0. Voltar")
+
+        escolha = escolher_opcao(opcoes, "Escolha uma opção: ")
+        if escolha is None:
+            return
+        if escolha is _OPCAO_CRIAR:
+            criar_linguagem(pasta_nome, PASTA_EXEMPLOS)
+            continue
+
+        caminho = escolha
+        break
 
     try:
         automato = classe_modelo.carregar_json(caminho)

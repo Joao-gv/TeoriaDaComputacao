@@ -62,10 +62,42 @@ Na raiz do projeto, execute:
 
 No Windows, use `py -3 main.py`.
 
-No menu, escolha AFD, AFN, AP ou MT, selecione um exemplo e digite uma palavra
-para verificar. Pressione Enter sem digitar nada para testar a palavra vazia;
-digite `voltar` para voltar à seleção de modelos. Digite `0` para voltar ou
-sair, conforme a tela atual.
+No menu, escolha AFD, AFN, AP ou MT, selecione um exemplo (ou escolha `+ Criar nova
+linguagem`) e digite uma palavra para verificar. Pressione Enter sem digitar nada
+para testar a palavra vazia; digite `voltar` para voltar à seleção de modelos.
+Digite `0` para voltar ou sair, conforme a tela atual.
+
+## Criando novas linguagens pelo menu
+
+Além de adicionar arquivos `.json` manualmente em `exemplos/`, você pode criar
+novas linguagens de forma interativa selecionando `+ Criar nova linguagem` dentro
+de **AFD**, **AFN**, **AP** ou **MT**.
+
+O assistente solicita o nome do arquivo, o alfabeto, os estados e as transições
+em sintaxe curta (uma regra por linha até digitar `fim`), valida o modelo
+imediatamente, permite testar palavras antes de gravar e salva o `.json` na pasta
+correspondente (`exemplos/afd/`, `exemplos/afn/`, `exemplos/ap/` ou `exemplos/mt/`).
+
+Durante a entrada das transições, também estão disponíveis os comandos
+`ajuda`, `desfazer` e `cancelar`.
+
+### Sintaxe curta das transições
+
+- **AFD:** `<estado> <simbolo> -> <destino>`
+  - Aceita múltiplos símbolos separados por vírgula (`q0 0,1 -> q0`) e `*` para
+    preencher os símbolos ainda sem transição daquele estado (`q1 * -> erro`).
+  - Se restarem transições ausentes ao digitar `fim`, o assistente oferece
+    direcioná-las automaticamente para um estado de erro (padrão `erro`).
+- **AFN:** `<estado> <simbolo> -> <destino1> [destino2 ...]`
+  - Use `-` ou `vazio` no destino para representar conjunto vazio (`q2 0 -> -`).
+- **AP (DPDA):** `<estado> <entrada|eps> <topo> -> <destino> <substituir... | ->`
+  - Use `eps` (ou `epsilon`) para transição vazia (`null` no JSON).
+  - Use `-` (ou `vazio`) para desempilhar sem empilhar nada (`[]` no JSON).
+  - Os símbolos de substituição são informados da base para o topo da pilha
+    (`inicial a $ -> le_a $ A`).
+- **MT:** `<estado> <ler> -> <proximo_estado> <escrever> <L|R|S>`
+  - O movimento do cabeçote aceita `L` (esquerda), `R` (direita) ou `S` (parado).
+  - Exemplo: `procura_mais + -> soma_operando 1 R`.
 
 ## Testes
 
@@ -154,6 +186,7 @@ Os relatórios do trabalho estão disponíveis no [Google Drive](https://drive.g
 ## Estrutura
 
 - `main.py`: ponto de entrada do programa.
+- `criador_linguagens.py`: assistente interativo para criar, validar e salvar novas linguagens em JSON.
 - `modelos/`: implementação dos modelos computacionais.
 - `exemplos/`: definições dos autômatos em arquivos JSON.
 - `testes/`: testes automatizados dos simuladores.
@@ -162,5 +195,8 @@ Os relatórios do trabalho estão disponíveis no [Google Drive](https://drive.g
 
 Implemente cada simulador em um módulo próprio dentro de `modelos/` (por
 exemplo, `mt.py`). Depois, crie no `main.py` uma função de entrada para esse
-simulador e associe-a à opção correspondente em `simuladores`. Assim, a seleção
-do menu fica centralizada e cada algoritmo continua isolado no seu módulo.
+simulador e associe-a à opção correspondente em `simuladores`. Caso queira
+habilitar também a criação interativa de linguagens para o novo modelo, basta
+registrar seu perfil em `PERFIS_MODELOS` dentro de `criador_linguagens.py`. Assim,
+a seleção do menu fica centralizada e cada algoritmo continua isolado no seu
+módulo.
