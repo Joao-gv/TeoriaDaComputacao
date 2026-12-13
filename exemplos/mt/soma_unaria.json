@@ -1,0 +1,66 @@
+{
+    "alfabeto_entrada": [
+        "1",
+        "+"
+    ],
+    "alfabeto_fita": [
+        "1",
+        "+",
+        "_"
+    ],
+    "branco": "_",
+    "estados": [
+        "procura_mais",
+        "soma_operando",
+        "remove_ultimo",
+        "aceita",
+        "rejeita"
+    ],
+    "inicial": "procura_mais",
+    "aceitacao": "aceita",
+    "rejeicao": "rejeita",
+    "delta": [
+        {
+            "estado": "procura_mais",
+            "ler": "1",
+            "proximo_estado": "procura_mais",
+            "escrever": "1",
+            "movimento": "R"
+        },
+        {
+            "estado": "procura_mais",
+            "ler": "+",
+            "proximo_estado": "soma_operando",
+            "escrever": "1",
+            "movimento": "R"
+        },
+        {
+            "estado": "procura_mais",
+            "ler": "_",
+            "proximo_estado": "rejeita",
+            "escrever": "_",
+            "movimento": "S"
+        },
+        {
+            "estado": "soma_operando",
+            "ler": "1",
+            "proximo_estado": "soma_operando",
+            "escrever": "1",
+            "movimento": "R"
+        },
+        {
+            "estado": "soma_operando",
+            "ler": "_",
+            "proximo_estado": "remove_ultimo",
+            "escrever": "_",
+            "movimento": "L"
+        },
+        {
+            "estado": "remove_ultimo",
+            "ler": "1",
+            "proximo_estado": "aceita",
+            "escrever": "_",
+            "movimento": "S"
+        }
+    ]
+}

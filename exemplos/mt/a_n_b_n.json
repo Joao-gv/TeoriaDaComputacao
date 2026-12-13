@@ -1,0 +1,167 @@
+{
+    "alfabeto_entrada": [
+        "a",
+        "b"
+    ],
+    "alfabeto_fita": [
+        "a",
+        "b",
+        "X",
+        "Y",
+        "_"
+    ],
+    "branco": "_",
+    "estados": [
+        "inicio",
+        "procura_b",
+        "volta",
+        "confere",
+        "aceita",
+        "rejeita"
+    ],
+    "inicial": "inicio",
+    "aceitacao": "aceita",
+    "rejeicao": "rejeita",
+    "delta": [
+        {
+            "estado": "inicio",
+            "ler": "a",
+            "proximo_estado": "procura_b",
+            "escrever": "X",
+            "movimento": "R"
+        },
+        {
+            "estado": "inicio",
+            "ler": "X",
+            "proximo_estado": "inicio",
+            "escrever": "X",
+            "movimento": "R"
+        },
+        {
+            "estado": "inicio",
+            "ler": "Y",
+            "proximo_estado": "confere",
+            "escrever": "Y",
+            "movimento": "R"
+        },
+        {
+            "estado": "inicio",
+            "ler": "b",
+            "proximo_estado": "rejeita",
+            "escrever": "b",
+            "movimento": "S"
+        },
+        {
+            "estado": "inicio",
+            "ler": "_",
+            "proximo_estado": "aceita",
+            "escrever": "_",
+            "movimento": "S"
+        },
+        {
+            "estado": "procura_b",
+            "ler": "a",
+            "proximo_estado": "procura_b",
+            "escrever": "a",
+            "movimento": "R"
+        },
+        {
+            "estado": "procura_b",
+            "ler": "X",
+            "proximo_estado": "procura_b",
+            "escrever": "X",
+            "movimento": "R"
+        },
+        {
+            "estado": "procura_b",
+            "ler": "Y",
+            "proximo_estado": "procura_b",
+            "escrever": "Y",
+            "movimento": "R"
+        },
+        {
+            "estado": "procura_b",
+            "ler": "b",
+            "proximo_estado": "volta",
+            "escrever": "Y",
+            "movimento": "L"
+        },
+        {
+            "estado": "procura_b",
+            "ler": "_",
+            "proximo_estado": "rejeita",
+            "escrever": "_",
+            "movimento": "S"
+        },
+        {
+            "estado": "volta",
+            "ler": "a",
+            "proximo_estado": "volta",
+            "escrever": "a",
+            "movimento": "L"
+        },
+        {
+            "estado": "volta",
+            "ler": "b",
+            "proximo_estado": "volta",
+            "escrever": "b",
+            "movimento": "L"
+        },
+        {
+            "estado": "volta",
+            "ler": "X",
+            "proximo_estado": "volta",
+            "escrever": "X",
+            "movimento": "L"
+        },
+        {
+            "estado": "volta",
+            "ler": "Y",
+            "proximo_estado": "volta",
+            "escrever": "Y",
+            "movimento": "L"
+        },
+        {
+            "estado": "volta",
+            "ler": "_",
+            "proximo_estado": "inicio",
+            "escrever": "_",
+            "movimento": "R"
+        },
+        {
+            "estado": "confere",
+            "ler": "Y",
+            "proximo_estado": "confere",
+            "escrever": "Y",
+            "movimento": "R"
+        },
+        {
+            "estado": "confere",
+            "ler": "_",
+            "proximo_estado": "aceita",
+            "escrever": "_",
+            "movimento": "S"
+        },
+        {
+            "estado": "confere",
+            "ler": "a",
+            "proximo_estado": "rejeita",
+            "escrever": "a",
+            "movimento": "S"
+        },
+        {
+            "estado": "confere",
+            "ler": "b",
+            "proximo_estado": "rejeita",
+            "escrever": "b",
+            "movimento": "S"
+        },
+        {
+            "estado": "confere",
+            "ler": "X",
+            "proximo_estado": "rejeita",
+            "escrever": "X",
+            "movimento": "S"
+        }
+    ]
+}

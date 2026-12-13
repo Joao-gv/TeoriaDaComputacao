@@ -1,0 +1,87 @@
+{
+    "alfabeto_entrada": [
+        "0",
+        "1"
+    ],
+    "alfabeto_fita": [
+        "0",
+        "1",
+        "_"
+    ],
+    "branco": "_",
+    "estados": [
+        "inicio",
+        "zero_final",
+        "sufixo_01",
+        "aceita",
+        "rejeita"
+    ],
+    "inicial": "inicio",
+    "aceitacao": "aceita",
+    "rejeicao": "rejeita",
+    "delta": [
+        {
+            "estado": "inicio",
+            "ler": "0",
+            "proximo_estado": "zero_final",
+            "escrever": "0",
+            "movimento": "R"
+        },
+        {
+            "estado": "inicio",
+            "ler": "1",
+            "proximo_estado": "inicio",
+            "escrever": "1",
+            "movimento": "R"
+        },
+        {
+            "estado": "inicio",
+            "ler": "_",
+            "proximo_estado": "rejeita",
+            "escrever": "_",
+            "movimento": "S"
+        },
+        {
+            "estado": "zero_final",
+            "ler": "0",
+            "proximo_estado": "zero_final",
+            "escrever": "0",
+            "movimento": "R"
+        },
+        {
+            "estado": "zero_final",
+            "ler": "1",
+            "proximo_estado": "sufixo_01",
+            "escrever": "1",
+            "movimento": "R"
+        },
+        {
+            "estado": "zero_final",
+            "ler": "_",
+            "proximo_estado": "rejeita",
+            "escrever": "_",
+            "movimento": "S"
+        },
+        {
+            "estado": "sufixo_01",
+            "ler": "0",
+            "proximo_estado": "zero_final",
+            "escrever": "0",
+            "movimento": "R"
+        },
+        {
+            "estado": "sufixo_01",
+            "ler": "1",
+            "proximo_estado": "inicio",
+            "escrever": "1",
+            "movimento": "R"
+        },
+        {
+            "estado": "sufixo_01",
+            "ler": "_",
+            "proximo_estado": "aceita",
+            "escrever": "_",
+            "movimento": "S"
+        }
+    ]
+}
