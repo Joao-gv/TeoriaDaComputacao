@@ -1,0 +1,66 @@
+{
+    "alfabeto": [
+        "(",
+        ")"
+    ],
+    "estados": [
+        "base",
+        "aberto"
+    ],
+    "alfabeto_pilha": [
+        "$",
+        "B",
+        "P"
+    ],
+    "inicial": "base",
+    "simbolo_inicial": "$",
+    "finais": [
+        "base"
+    ],
+    "delta": [
+        {
+            "estado": "base",
+            "entrada": "(",
+            "topo": "$",
+            "destino": "aberto",
+            "substituir": [
+                "$",
+                "B"
+            ]
+        },
+        {
+            "estado": "aberto",
+            "entrada": "(",
+            "topo": "B",
+            "destino": "aberto",
+            "substituir": [
+                "B",
+                "P"
+            ]
+        },
+        {
+            "estado": "aberto",
+            "entrada": "(",
+            "topo": "P",
+            "destino": "aberto",
+            "substituir": [
+                "P",
+                "P"
+            ]
+        },
+        {
+            "estado": "aberto",
+            "entrada": ")",
+            "topo": "P",
+            "destino": "aberto",
+            "substituir": []
+        },
+        {
+            "estado": "aberto",
+            "entrada": ")",
+            "topo": "B",
+            "destino": "base",
+            "substituir": []
+        }
+    ]
+}

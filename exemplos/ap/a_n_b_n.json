@@ -1,0 +1,67 @@
+{
+    "alfabeto": [
+        "a",
+        "b"
+    ],
+    "estados": [
+        "inicial",
+        "le_a",
+        "le_b",
+        "aceita"
+    ],
+    "alfabeto_pilha": [
+        "$",
+        "A"
+    ],
+    "inicial": "inicial",
+    "simbolo_inicial": "$",
+    "finais": [
+        "inicial",
+        "aceita"
+    ],
+    "delta": [
+        {
+            "estado": "inicial",
+            "entrada": "a",
+            "topo": "$",
+            "destino": "le_a",
+            "substituir": [
+                "$",
+                "A"
+            ]
+        },
+        {
+            "estado": "le_a",
+            "entrada": "a",
+            "topo": "A",
+            "destino": "le_a",
+            "substituir": [
+                "A",
+                "A"
+            ]
+        },
+        {
+            "estado": "le_a",
+            "entrada": "b",
+            "topo": "A",
+            "destino": "le_b",
+            "substituir": []
+        },
+        {
+            "estado": "le_b",
+            "entrada": "b",
+            "topo": "A",
+            "destino": "le_b",
+            "substituir": []
+        },
+        {
+            "estado": "le_b",
+            "entrada": null,
+            "topo": "$",
+            "destino": "aceita",
+            "substituir": [
+                "$"
+            ]
+        }
+    ]
+}
