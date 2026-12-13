@@ -5,6 +5,7 @@ from pathlib import Path
 from modelos.afd import AFD
 from modelos.afn import AFN
 from modelos.ap import AP
+from modelos.mt import MT
 
 
 RAIZ_PROJETO = Path(__file__).resolve().parent
@@ -22,7 +23,7 @@ def escolher_opcao(opcoes, mensagem):
         print("Opção inválida. Tente novamente.")
 
 
-def executar_automato(nome_modelo, classe_modelo, pasta_nome):
+def executar_automato(nome_modelo, classe_modelo, pasta_nome, mostrar_fita=False):
     """Carrega um autômato JSON da pasta indicada e testa palavras digitadas."""
     pasta = PASTA_EXEMPLOS / pasta_nome
     exemplos = sorted(pasta.glob("*.json"))
@@ -51,8 +52,13 @@ def executar_automato(nome_modelo, classe_modelo, pasta_nome):
         palavra = input("Palavra: ")
         if palavra == "voltar":
             break
-        resultado = "aceita" if automato.aceita(palavra) else "rejeita"
+        aceita = automato.aceita(palavra)
+        resultado = "aceita" if aceita else "rejeita"
         print(f"O {nome_modelo} {resultado} a palavra {palavra!r}.")
+        if mostrar_fita and aceita:
+            print(f"Conteúdo da fita após a aceitação: {automato.conteudo_fita!r}")
+        elif mostrar_fita and automato.motivo_parada == "limite de passos atingido":
+            print("A execução parou ao atingir o limite de passos.")
 
 
 def executar_afd():
@@ -67,12 +73,16 @@ def executar_ap():
     executar_automato("AP", AP, "ap")
 
 
+def executar_mt():
+    executar_automato("MT", MT, "mt", mostrar_fita=True)
+
+
 def executar_menu():
     simuladores = [
         ("AFD", executar_afd, True),
         ("AFN", executar_afn, True),
         ("Autômato de Pilha Determinístico (AP)", executar_ap, True),
-        ("Máquina de Turing (MT)", None, False),
+        ("Máquina de Turing (MT)", executar_mt, True),
     ]
 
     while True:

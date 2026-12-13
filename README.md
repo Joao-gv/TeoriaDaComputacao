@@ -62,10 +62,10 @@ Na raiz do projeto, execute:
 
 No Windows, use `py -3 main.py`.
 
-No menu, escolha AFD, AFN ou AP, selecione um exemplo e digite uma palavra para
-verificar. Pressione Enter sem digitar nada para testar a palavra vazia; digite
-`voltar` para voltar à seleção de modelos. MT aparece como opção em
-desenvolvimento. Digite `0` para voltar ou sair, conforme a tela atual.
+No menu, escolha AFD, AFN, AP ou MT, selecione um exemplo e digite uma palavra
+para verificar. Pressione Enter sem digitar nada para testar a palavra vazia;
+digite `voltar` para voltar à seleção de modelos. Digite `0` para voltar ou
+sair, conforme a tela atual.
 
 ## Testes
 
@@ -125,6 +125,27 @@ atingido. Isso pode rejeitar uma palavra válida que precise de mais passos.
 - **`a_n_b_n.json`** reconhece `{a^n b^n | n ≥ 0}`.
 - **`parenteses_balanceados.json`** reconhece sequências de parênteses
   balanceados sobre o alfabeto formado por `(` e `)`.
+
+## MT: linguagens e exemplos
+
+O modelo implementa uma Máquina de Turing determinística de uma fita, infinita
+nos dois sentidos. A fita começa com a palavra de entrada e brancos nas demais
+células. Cada regra JSON informa estado, símbolo lido, próximo estado, símbolo
+escrito e movimento do cabeçote (`L`, `R` ou `S`). A função de transição é
+parcial: se não houver regra aplicável, a máquina rejeita. Ao aceitar,
+`aceita()` retorna `True` e deixa o conteúdo não branco da fita em
+`conteudo_fita`; o menu também mostra esse resultado.
+
+- **`termina_em_01.json`** reconhece cadeias binárias terminadas em `01`, uma
+  linguagem regular.
+- **`a_n_b_n.json`** reconhece `{a^n b^n | n ≥ 0}`, uma linguagem livre de
+  contexto.
+- **`soma_unaria.json`** calcula `1^m + 1^n` em unário e escreve `1^(m+n)` na
+  fita. Por exemplo, `11+111` resulta em `11111`.
+
+Para prevenir execuções que não terminam, a simulação tem um limite de 100.000
+passos. Se ele for atingido, `aceita()` retorna `False`; isso pode rejeitar uma
+palavra válida que precise de mais passos.
 
 ## Relatórios
 
